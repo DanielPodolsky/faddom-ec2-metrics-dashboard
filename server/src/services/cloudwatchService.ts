@@ -6,8 +6,8 @@ import { cloudWatchClient } from "./awsClients.js";
 
 export async function fetchCpuMetrics(
   instanceId: string,
-  startTime: Date,
-  endTime: Date,
+  startDate: Date,
+  endDate: Date,
   samplePeriod: number,
 ): Promise<Datapoint[]> {
   const command = new GetMetricStatisticsCommand({
@@ -15,8 +15,8 @@ export async function fetchCpuMetrics(
     MetricName: "CPUUtilization",
     Dimensions: [{ Name: "InstanceId", Value: instanceId }],
     Statistics: ["Maximum", "Average", "Minimum"],
-    StartTime: startTime,
-    EndTime: endTime,
+    StartTime: startDate,
+    EndTime: endDate,
     Period: samplePeriod,
   });
 

@@ -6,15 +6,15 @@ import { fetchCpuMetrics } from "../services/cloudwatchService.js";
 const router = Router();
 
 router.get("/metrics", validateData, async (req, res) => {
-  const { ipAddress, startTime, endTime, period } = req.query;
+  const { ipAddress, startDate, endDate, period } = req.query;
 
   try {
     // Query params validated by middleware — casting to satisfy TypeScript
     const instanceId = await resolveIpToInstanceId(String(ipAddress));
     const datapoints = await fetchCpuMetrics(
       instanceId,
-      new Date(String(startTime)),
-      new Date(String(endTime)),
+      new Date(String(startDate)),
+      new Date(String(endDate)),
       Number(period),
     );
     res.json({ instanceId, datapoints });
